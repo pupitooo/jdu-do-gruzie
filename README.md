@@ -1,16 +1,17 @@
 # Jdu do Gruzie / Off to Georgia
 
 **🌐 Web / Website: https://pupitooo.github.io/jdu-do-gruzie/**
-(🇬🇧 English version: https://pupitooo.github.io/jdu-do-gruzie/en.html)
+(🇬🇧 English version: https://pupitooo.github.io/jdu-do-gruzie/en.html · 🇹🇷 Türkçe: https://pupitooo.github.io/jdu-do-gruzie/tr.html)
 
 Archiv deníku z pěšího výletu do Gruzie (duben–červen 2017), původně psaného na Facebooku (`/jdudogruzie`).
-Statická stránka pro GitHub Pages, česky i anglicky, den po dni.
+Statická stránka pro GitHub Pages, česky, anglicky i turecky, den po dni.
 
 An archive of a travel diary from a walk to Georgia (April–June 2017), originally written on Facebook.
-A static GitHub Pages site, in Czech and English, day by day.
+A static GitHub Pages site, in Czech, English and Turkish, day by day.
 
 - 🇨🇿 [`index.html`](https://pupitooo.github.io/jdu-do-gruzie/) – přehled dnů / day overview
 - 🇬🇧 [`en.html`](https://pupitooo.github.io/jdu-do-gruzie/en.html) – English overview
+- 🇹🇷 [`tr.html`](https://pupitooo.github.io/jdu-do-gruzie/tr.html) – Türkçe genel bakış
 
 ## Kde jsou fotky a videa / Where the photos and videos live
 - Fotky a videa v původní kvalitě jsou v albu v Google Fotkách (sdílené odkazem): https://photos.app.goo.gl/TbdFmHPNzY8W6DPF8 – stránka je načítá přímo odtud (fotky v plném rozlišení, videa streamem, u videí je odkaz „Stáhnout originál“).
@@ -26,4 +27,4 @@ A static GitHub Pages site, in Czech and English, day by day.
 - U každého příspěvku je ikona f s odkazem na Facebook (u části příspěvků na přesný příspěvek, jinak na stránku). / Every post has an f icon linking to Facebook (to the exact post where known, otherwise to the page).
 - Zařazení některých skupin fotek je jen přibližné. / A few photo groups are placed approximately.
 - Datum dne je odvozeno z číslování ("Den 1" = 1. 4. 2017). / Dates are derived from day numbers (Day 1 = 1 April 2017).
-- Anglická verze je překlad; původně anglické/turecké příspěvky zůstaly beze změny. / The English version is a translation; posts originally in English/Turkish are kept as they were.
+- Anglická a turecká verze jsou překlady z češtiny; příspěvky původně psané anglicky/turecky zůstaly v originále (v turecké verzi jsou anglické přeložené do turečtiny). / The English and Turkish versions are translations from Czech; posts originally written in English/Turkish are kept as they were (in the Turkish version the English ones are translated into Turkish).
