@@ -1,0 +1,29 @@
+# Jdu do Gruzie / Off to Georgia
+
+**🌐 Web / Website: https://pupitooo.github.io/jdu-do-gruzie/**
+(🇬🇧 English version: https://pupitooo.github.io/jdu-do-gruzie/en.html)
+
+Archiv deníku z pěšího výletu do Gruzie (duben–červen 2017), původně psaného na Facebooku (`/jdudogruzie`).
+Statická stránka pro GitHub Pages, česky i anglicky, den po dni.
+
+An archive of a travel diary from a walk to Georgia (April–June 2017), originally written on Facebook.
+A static GitHub Pages site, in Czech and English, day by day.
+
+- 🇨🇿 [`index.html`](https://pupitooo.github.io/jdu-do-gruzie/) – přehled dnů / day overview
+- 🇬🇧 [`en.html`](https://pupitooo.github.io/jdu-do-gruzie/en.html) – English overview
+
+## Kde jsou fotky a videa / Where the photos and videos live
+- Fotky a videa v původní kvalitě jsou v albu v Google Fotkách (sdílené odkazem): https://photos.app.goo.gl/TbdFmHPNzY8W6DPF8 – stránka je načítá přímo odtud (fotky v plném rozlišení, videa streamem, u videí je odkaz „Stáhnout originál“).
+- Co v Google albu není (99 fotek – hlavně screenshoty a obrázky jen z FB – a 48 videí), je uloženo přímo v repozitáři: `photos/` (+ náhledy `photos/t/`) a `videos/` (kopie z Facebooku, nižší kvalita, cca 400 px).
+- Složka `archive/` obsahuje strojově čitelná data: `entries.json` (všechny příspěvky), `photos_map.json` (přiřazení fotek k příspěvkům, odkazy na FB), `photo_src.json` / `video_src.json` (párování FB ↔ Google Fotky), `video_match.json`.
+
+- The original-quality photos and videos are in a link-shared Google Photos album (above); the site loads them straight from there (photos at full size, videos streamed, with a "Download original" link).
+- Anything not found in the Google album (99 photos – mostly screenshots / FB-only images – and 48 videos) is stored in this repository: `photos/` (+ thumbnails in `photos/t/`) and `videos/` (copies saved from Facebook, lower quality, about 400 px).
+- `archive/` holds machine-readable data: all posts, photo-to-post mapping with Facebook links, and the FB ↔ Google Photos pairing.
+
+## Poznámky / Notes
+- Fotky se otevírají v galerii (klik, šipky, swipe, Esc). / Photos open in a gallery (click, arrows, swipe, Esc).
+- U každého příspěvku je ikona f s odkazem na Facebook (u části příspěvků na přesný příspěvek, jinak na stránku). / Every post has an f icon linking to Facebook (to the exact post where known, otherwise to the page).
+- Zařazení některých skupin fotek je jen přibližné. / A few photo groups are placed approximately.
+- Datum dne je odvozeno z číslování ("Den 1" = 1. 4. 2017). / Dates are derived from day numbers (Day 1 = 1 April 2017).
+- Anglická verze je překlad; původně anglické/turecké příspěvky zůstaly beze změny. / The English version is a translation; posts originally in English/Turkish are kept as they were.
