@@ -94,21 +94,22 @@ async function json(url) {
   return response.json();
 }
 
-function drawGeography(map, region) {
+function createAtlasLayer(map, region) {
+  const atlas = L.layerGroup([], {attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'});
   const pane = map.createPane('geography');
   pane.style.zIndex = '210';
   pane.style.pointerEvents = 'none';
   const options = {pane:'geography', interactive:false};
-  L.geoJSON(region.land, {...options, color:'#a4a28d', weight:1, fillColor:'#f2ecda', fillOpacity:1}).addTo(map);
+  L.geoJSON(region.land, {...options, color:'#a4a28d', weight:1, fillColor:'#f2ecda', fillOpacity:1}).addTo(atlas);
   const reliefPane = map.createPane('relief');
   reliefPane.style.zIndex = '215';
   reliefPane.style.pointerEvents = 'none';
   reliefPane.style.mixBlendMode = 'multiply';
-  L.imageOverlay('map/relief.webp', [[29,0],[59,60]], {pane:'relief', opacity:0.46}).addTo(map);
-  L.geoJSON(region.rivers, {...options,color:'#a2c6c5',weight:1,opacity:.8}).addTo(map);
-  L.geoJSON(region.lakes, {...options,color:'#a7c7c7',weight:1,fillColor:'#bdd8d7',fillOpacity:1}).addTo(map);
+  L.imageOverlay('map/relief.webp', [[29,0],[59,60]], {pane:'relief', opacity:0.46}).addTo(atlas);
+  L.geoJSON(region.rivers, {...options,color:'#a2c6c5',weight:1,opacity:.8}).addTo(atlas);
+  L.geoJSON(region.lakes, {...options,color:'#a7c7c7',weight:1,fillColor:'#bdd8d7',fillOpacity:1}).addTo(atlas);
   const roads = L.geoJSON(region.roads, {...options,color:'#ccaa79',weight:1.6,opacity:.75});
-  const labels = L.layerGroup().addTo(map);
+  const labels = L.layerGroup().addTo(atlas);
   const countries = new Intl.DisplayNames([lang], {type:'region'});
   const landLabels = [
     [49.92,15.2,'CZ'],[48.73,19.7,'SK'],[47.1,19.2,'HU'],[46.12,24.6,'RO'],
@@ -123,8 +124,8 @@ function drawGeography(map, region) {
   }
   function update() {
     const zoom = map.getZoom();
-    if (zoom >= 7) roads.addTo(map);
-    else roads.remove();
+    if (zoom >= 7) roads.addTo(atlas);
+    else atlas.removeLayer(roads);
     labels.clearLayers();
     if (zoom < 8) {
       landLabels.forEach(([lat,lon,cc]) => label(lat,lon,countries.of(cc),'country'));
@@ -134,6 +135,77 @@ function drawGeography(map, region) {
   }
   map.on('zoomend',update);
   update();
+  return atlas;
+}
+
+// Mapy.com browser key for this project, restricted to pupitooo.github.io.
+const mapyPublicKey = '';
+
+function addBasemapPicker(map, atlas) {
+  const ui = {
+    cs: {label:'Podklad', atlas:'Mapa výpravy', streets:'Ulice · OpenStreetMap', satellite:'Satelit · 2017', outdoor:'Turistická · Mapy.com', failed:'Podklad se nenačetl. Zobrazena je mapa výpravy.'},
+    en: {label:'Basemap', atlas:'Journey map', streets:'Streets · OpenStreetMap', satellite:'Satellite · 2017', outdoor:'Outdoor · Mapy.com', failed:'The basemap could not load. Showing the journey map.'},
+    tr: {label:'Altlık harita', atlas:'Yolculuk haritası', streets:'Sokaklar · OpenStreetMap', satellite:'Uydu · 2017', outdoor:'Doğa · Mapy.com', failed:'Altlık yüklenemedi. Yolculuk haritası gösteriliyor.'}
+  }[lang];
+  const wmts = 'https://tiles.maps.eox.at/wmts/1.0.0/';
+  const layers = {
+    atlas,
+    streets: L.tileLayer(wmts+'osm_3857/default/g/{z}/{y}/{x}.jpg', {
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://maps.eox.at/">EOX</a> / <a href="https://github.com/mapserver/basemaps">MapServer</a>'
+    }),
+    satellite: L.tileLayer(wmts+'s2cloudless-2017_3857/default/g/{z}/{y}/{x}.jpg', {
+      attribution:'<a href="https://cloudless.eox.at/">EOxCloudless</a> by <a href="https://maps.eox.at/">EOX</a> · Modified Copernicus Sentinel data 2017 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
+    })
+  };
+  if (mapyPublicKey) {
+    const query = new URLSearchParams({apikey:mapyPublicKey, lang});
+    layers.outdoor = L.tileLayer('https://api.mapy.com/v1/maptiles/outdoor/256/{z}/{x}/{y}?'+query, {
+      attribution:'<a href="https://mapy.com/"><img class="mapy-logo" src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com"></a> <a href="https://api.mapy.com/copyright">© Seznam.cz a.s. and others</a>'
+    });
+  }
+
+  const panel = element('div','','basemap-picker');
+  const label = element('label',ui.label);
+  const select = document.createElement('select');
+  const status = element('small','');
+  status.setAttribute('role','status');
+  for (const id of Object.keys(layers)) select.add(new Option(ui[id],id));
+  label.append(select);
+  panel.append(label,status);
+  L.DomEvent.disableClickPropagation(panel);
+  L.DomEvent.disableScrollPropagation(panel);
+  L.DomEvent.on(select,'keydown',L.DomEvent.stopPropagation);
+  const control = L.control({position:'topright'});
+  control.onAdd = () => panel;
+  control.addTo(map);
+
+  let active = atlas.addTo(map);
+  function switchTo(id) {
+    active.remove();
+    active = layers[id];
+    select.value = id;
+    status.textContent = '';
+    active.addTo(map);
+  }
+  select.onchange = () => switchTo(select.value);
+  for (const layer of Object.values(layers)) {
+    if (layer === atlas) continue;
+    let loaded = 0;
+    let errors = 0;
+    layer.on('loading remove',() => { loaded = 0; errors = 0; });
+    layer.on('tileload',() => { loaded++; });
+    layer.on('tileerror',() => { errors++; });
+    layer.on('load',() => {
+      if (layer === active && errors && !loaded) {
+        // Let Leaflet finish its tile-load callback before detaching the layer.
+        queueMicrotask(() => {
+          if (active !== layer) return;
+          switchTo('atlas');
+          status.textContent = ui.failed;
+        });
+      }
+    });
+  }
 }
 
 async function init() {
@@ -141,12 +213,11 @@ async function init() {
   const map = L.map('map',{minZoom:3,maxZoom:13,zoomSnap:.25,zoomDelta:1,
     maxBounds:[[29,0],[59,60]],maxBoundsViscosity:1,zoomControl:false,scrollWheelZoom:false});
   L.control.zoom({zoomInTitle:copy.zoomIn, zoomOutTitle:copy.zoomOut}).addTo(map);
-  map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a>');
   const points = stops.map(s => s.point);
   const bounds = L.latLngBounds(points.filter(Boolean));
   const fit = () => map.fitBounds(bounds,{paddingTopLeft:[46,32],paddingBottomRight:[26,30],animate:false});
   fit();
-  drawGeography(map,region);
+  addBasemapPicker(map,createAtlasLayer(map,region));
   const route = L.polyline([], {color:'#a44029',weight:2.5,opacity:.85,dashArray:'5 5',interactive:false}).addTo(map);
   const clusters = L.markerClusterGroup({maxClusterRadius:32,showCoverageOnHover:false,animate:false,
     iconCreateFunction: group => {
@@ -222,7 +293,10 @@ async function init() {
     const osm = element('a',copy.detail+' ↗','source');
     osm.href = 'https://www.openstreetmap.org/?mlat='+s.point[0]+'&mlon='+s.point[1]+'#map=14/'+s.point.join('/');
     const footer = element('div','');
-    footer.append(osm);
+    const mapy = element('a','Mapy.com ↗','source');
+    const [lat,lon] = s.point;
+    mapy.href = 'https://mapy.com/fnc/v1/showmap?mapset=outdoor&center='+lon+','+lat+'&zoom=14&marker=true';
+    footer.append(osm,' · ',mapy);
     card.append(footer);
   }
 
