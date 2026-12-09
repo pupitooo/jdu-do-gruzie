@@ -171,3 +171,11 @@ html.lb-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.book-promo { margin-bottom: 52px; scroll-margin-top: 74px; }
+.book-promo header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+.book-promo h2 { margin: 0; }
+.book-promo header a { font: 650 15px/1.5 var(--head); }
+.book-preview { display: block; border-radius: 14px; }
+.book-preview img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.book-preview:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 4px; }
