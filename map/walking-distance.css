@@ -45,7 +45,8 @@
 }
 .walking-months { grid-area: months; position: relative; }
 .walking-months span { position: absolute; }
-.walking-distance .walking-note { margin: 2px 0 20px; color: var(--muted); font-size: 13px; }
+.walking-notes { display: grid; gap: 6px; margin: 2px 0 20px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.walking-notes a { font-weight: 650; }
 .walking-stage {
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center;
   gap: 12px 30px; padding: 16px 18px; border-radius: 12px; background: var(--bg);
