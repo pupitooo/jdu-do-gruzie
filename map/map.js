@@ -139,7 +139,7 @@ function createAtlasLayer(map, region) {
 }
 
 // Mapy.com browser key for this project, restricted to pupitooo.github.io.
-const mapyPublicKey = '';
+const mapyPublicKey = '7BzeRJyJgw2ifI2PieLrk4ZGIkoVAmFUg5taxMX0Ukw';
 
 function addBasemapPicker(map, atlas) {
   const ui = {
