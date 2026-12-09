@@ -13,6 +13,14 @@ A static GitHub Pages site, in Czech, English and Turkish, day by day.
 - 🇬🇧 [`en.html`](https://pupitooo.github.io/jdu-do-gruzie/en.html) – English overview
 - 🇹🇷 [`tr.html`](https://pupitooo.github.io/jdu-do-gruzie/tr.html) – Türkçe genel bakış
 
+## Mapa výpravy
+
+[Česky](https://pupitooo.github.io/jdu-do-gruzie/mapa.html) · [English](https://pupitooo.github.io/jdu-do-gruzie/map.html) · [Türkçe](https://pupitooo.github.io/jdu-do-gruzie/harita.html)
+
+Zastávky v `map/stops.json` vycházejí ze [závěrečného soupisu pěší trasy](https://pupitooo.github.io/jdu-do-gruzie/po.html#e289), denních zápisů a fotek. Pole `day` odpovídá číslování deníku, nula označuje dobu před výpravou. Návrat na stejné místo může mít vlastní záznam. Čas návštěvy pochází z vyprávění, čas zveřejnění z původního příspěvku. U přechodu do Gruzie má přednost zápis z 30. května (den 60). Soupis jej uvádí o den později.
+
+Souřadnice pocházejí z [GeoNames (CC BY 4.0)](https://www.geonames.org/) a [OpenStreetMap (ODbL)](https://www.openstreetmap.org/copyright). Příznak `approx` označuje odhad a `point: null` ponechává zápis na časové ose bez špendlíku. Mapový podklad a reliéf vycházejí z [Natural Earth](https://www.naturalearthdata.com/). Mapa, její knihovny i náhledy v `map/previews/` se načítají přímo z webu.
+
 ## Kde jsou fotky a videa / Where the photos and videos live
 - Fotky a videa v původní kvalitě jsou v albu v Google Fotkách (sdílené odkazem): https://photos.app.goo.gl/TbdFmHPNzY8W6DPF8 – stránka je načítá přímo odtud (fotky v plném rozlišení, videa streamem, u videí je odkaz „Stáhnout originál“).
 - Co v Google albu není (99 fotek – hlavně screenshoty a obrázky jen z FB – a 48 videí), je uloženo přímo v repozitáři: `photos/` (+ náhledy `photos/t/`) a `videos/` (kopie z Facebooku, nižší kvalita, cca 400 px).

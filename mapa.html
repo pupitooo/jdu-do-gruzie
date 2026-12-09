@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa cesty – Jdu do Gruzie</title>
+<meta name="description" content="Zastávky z cestovního deníku od prvního stopu až do Tbilisi.">
+<meta property="og:title" content="Mapa cesty">
+<meta property="og:description" content="Zastávky z cestovního deníku od prvního stopu až do Tbilisi.">
+<meta property="og:image" content="https://pupitooo.github.io/jdu-do-gruzie/banner.jpg">
+<meta name="theme-color" content="#c8601a">
+<link rel="alternate" hreflang="cs" href="mapa.html"><link rel="alternate" hreflang="en" href="map.html"><link rel="alternate" hreflang="tr" href="harita.html">
+<link rel="preload" href="jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="map/vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="map/map.css">
+<script defer src="map/vendor/leaflet/leaflet.js"></script>
+<script defer src="map/vendor/markercluster/leaflet.markercluster.js"></script>
+<script defer src="map/map.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html"><i></i>Jdu do Gruzie</a>
+<nav><a href="index.html#days">Přehled dnů</a><a href="mapa.html" aria-current="page">Mapa</a><span class="langs"><a class="flag on" href="mapa.html" hreflang="cs" lang="cs" title="Čeština" aria-label="Čeština" aria-current="true"><svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0 15 10 0 20z" fill="#11457e"/></svg></a><a class="flag" href="map.html" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.6"/></svg></a><a class="flag" href="harita.html" hreflang="tr" lang="tr" title="Türkçe" aria-label="Türkçe"><svg viewBox="0 0 30 20" width="27" height="18" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.5" cy="10" r="4" fill="#e30a17"/><polygon points="19.30,10.00 17.43,10.61 17.43,12.57 16.28,10.98 14.42,11.59 15.57,10.00 14.42,8.41 16.28,9.02 17.43,7.43 17.43,9.39" fill="#fff"/></svg></a></span></nav>
+</div></header>
+<main class="atlas">
+  <div class="atlas-heading"><div><p class="eyebrow">Duben – červen 2017</p><h1>Mapa cesty</h1></div>
+    <button id="overview" type="button">Celá trasa <span aria-hidden="true">⤢</span></button>
+  </div>
+  <div class="atlas-spread">
+    <div id="map" role="region" aria-label="Mapa cesty"><noscript>Pro zobrazení interaktivní mapy zapni JavaScript.</noscript></div>
+    <aside id="card" aria-live="polite">
+      <div id="intro">
+        <h2>Z Vrbice až do Tbilisi</h2>
+        <p>Pohybem po časové ose postupně odhalíš další místa. Kliknutím na špendlík otevřeš zápis z cesty.</p>
+        <dl><div><dt>Vzdálenost pěšky</dt><dd>1 604 km</dd></div><div><dt>Dní na cestě</dt><dd>81</dd></div></dl>
+        <button id="start" type="button">Zobrazit od začátku →</button>
+      </div>
+      <div id="detail" hidden></div>
+    </aside>
+    <section class="timeline" aria-labelledby="timeline-label">
+      <div class="time-head"><label id="timeline-label" for="slider">Časová osa</label><output id="position" for="slider"></output></div>
+      <div class="controls">
+        <button id="previous" type="button" aria-label="Předchozí zastávka">←</button>
+        <input id="slider" type="range" min="0" max="0" value="0">
+        <button id="next" type="button" aria-label="Další zastávka">→</button>
+      </div>
+      <div class="time-foot"><span>1. 4. 2017</span><span>20. 6. 2017</span></div>
+    </section>
+  </div>
+  <div class="map-notes">
+    <label>Seznam míst <select id="jump"><option value="">Vybrat zastávku</option></select></label>
+    <p>Spojnice ukazují pořadí zastávek. Souřadnice obcí označují jejich střed. <a href="po.html#e289">Soupis pěší trasy</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+  </div>
+</main>
+</body></html>
