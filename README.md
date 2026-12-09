@@ -43,6 +43,6 @@ Souřadnice pocházejí z [GeoNames (CC BY 4.0)](https://www.geonames.org/) a [O
 
 Předlohou je Word odeslaný autorem 12. srpna 2021 po prvním kole jazykové korektury. Prosincová korektura byla předána 9. prosince 2021 přes Úschovnu. Platnost zásilky skončila 23. prosince a její obsah se nepodařilo dohledat.
 
-EPUB uchovává čtenářské znění srpnového rukopisu, jeho poznámky pod čarou a obrázky v původním rozlišení. Redakční komentáře a přeškrtnuté pasáže zůstaly v pracovním Wordu. Fotografie na webu sledují umístění v rukopisu. Úvodní ilustrace vznikla v ImageGen pro toto vydání.
+EPUB uchovává čtenářské znění srpnového rukopisu, jeho poznámky pod čarou a obrázky v původním rozlišení. Redakční komentáře a přeškrtnuté pasáže zůstaly v pracovním Wordu. Fotografie na webu sledují umístění v rukopisu. Předlohou pro úvodní ilustraci v ImageGen bylo Petrovo [selfie v kšiltovce Georgia](kniha/fotografie/image248.webp) a [fotografie z horské stezky](kniha/fotografie/image239.webp).
 
 [Záloha původního Wordu](archive/bosy-pribeh-2021-08-12-docx.zip) obsahuje přesnou kopii srpnového souboru včetně revizí. Archiv používá šifrování ZIP AES-256. SHA-256 rozbaleného DOCX je `d361d6855d552a78fd44fc3758a334acd9ab6b56763f2d1306fcb7091970ae9c`.
