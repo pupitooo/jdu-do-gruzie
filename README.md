@@ -36,3 +36,13 @@ Souřadnice pocházejí z [GeoNames (CC BY 4.0)](https://www.geonames.org/) a [O
 - Zařazení některých skupin fotek je jen přibližné. / A few photo groups are placed approximately.
 - Datum dne je odvozeno z číslování ("Den 1" = 1. 4. 2017). / Dates are derived from day numbers (Day 1 = 1 April 2017).
 - Anglická a turecká verze jsou překlady z češtiny; příspěvky původně psané anglicky/turecky zůstaly v originále (v turecké verzi jsou anglické přeložené do turečtiny). / The English and Turkish versions are translations from Czech; posts originally written in English/Turkish are kept as they were (in the Turkish version the English ones are translated into Turkish).
+
+## Bosý příběh
+
+[Otevřít ilustrovanou knihu](https://pupitooo.github.io/jdu-do-gruzie/kniha.html) · [Stáhnout čtenářskou zálohu EPUB](https://pupitooo.github.io/jdu-do-gruzie/archive/bosy-pribeh-2021-08-12.epub)
+
+Předlohou je Word odeslaný autorem 12. srpna 2021 po prvním kole jazykové korektury. Prosincová korektura byla předána 9. prosince 2021 přes Úschovnu. Platnost zásilky skončila 23. prosince a její obsah se nepodařilo dohledat.
+
+EPUB uchovává čtenářské znění srpnového rukopisu, jeho poznámky pod čarou a obrázky v původním rozlišení. Redakční komentáře a přeškrtnuté pasáže zůstaly v pracovním Wordu. Fotografie na webu sledují umístění v rukopisu. Úvodní ilustrace vznikla v ImageGen pro toto vydání.
+
+[Záloha původního Wordu](archive/bosy-pribeh-2021-08-12-docx.zip) obsahuje přesnou kopii srpnového souboru včetně revizí. Archiv používá šifrování ZIP AES-256. SHA-256 rozbaleného DOCX je `d361d6855d552a78fd44fc3758a334acd9ab6b56763f2d1306fcb7091970ae9c`.
