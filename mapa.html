@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="map/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="map/vendor/markercluster/MarkerCluster.css">
 <link rel="stylesheet" href="map/map.css">
+<link rel="stylesheet" href="map/walking-distance.css">
+<script defer src="map/walking-distance.js"></script>
 <script defer src="map/vendor/leaflet/leaflet.js"></script>
 <script defer src="map/vendor/markercluster/leaflet.markercluster.js"></script>
 <script defer src="map/map.js"></script>
@@ -54,5 +56,33 @@
     <label>Seznam míst <select id="jump"><option value="">Vybrat zastávku</option></select></label>
     <p>Spojnice ukazují pořadí zastávek. Souřadnice obcí označují jejich střed. <a href="po.html#e289">Soupis pěší trasy</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
   </div>
+  <section id="kilometry" class="walking-distance" aria-labelledby="walking-heading">
+    <h2 id="walking-heading">Jak se nasčítalo 1 604 km pěšky</h2>
+    <p>Původní plán byl 2 000 km. Poslední pěší etapu jsem zapsal 17. června v Bardnale. Do Tbilisi cesta pokračovala dál.</p>
+    <div class="walking-interactive" hidden>
+      <div class="walking-modes" role="group" aria-label="Zobrazení kilometrů">
+        <button type="button" value="stage" aria-pressed="true">Za etapu</button>
+        <button type="button" value="total" aria-pressed="false">Celkem pěšky</button>
+      </div>
+      <div class="walking-chart">
+        <div class="walking-scale" aria-hidden="true"></div>
+        <div class="walking-plot" role="group" aria-label="Vybrat etapu"></div>
+        <div class="walking-months" aria-hidden="true"></div>
+      </div>
+      <p class="walking-note">Mezery označují dny bez zaznamenané pěší etapy.</p>
+      <div class="walking-stage">
+        <div class="walking-controls">
+          <label for="walking-select">Vybrat etapu</label>
+          <div>
+            <button type="button" class="walking-prev" aria-label="Předchozí etapa">←</button>
+            <select id="walking-select"></select>
+            <button type="button" class="walking-next" aria-label="Další etapa">→</button>
+          </div>
+        </div>
+        <div class="walking-reading" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <a class="walking-source" href="po.html#e289">Přečíst celý soupis pěší trasy →</a>
+  </section>
 </main>
 </body></html>

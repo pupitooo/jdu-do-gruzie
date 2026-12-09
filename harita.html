@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="map/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="map/vendor/markercluster/MarkerCluster.css">
 <link rel="stylesheet" href="map/map.css">
+<link rel="stylesheet" href="map/walking-distance.css">
+<script defer src="map/walking-distance.js"></script>
 <script defer src="map/vendor/leaflet/leaflet.js"></script>
 <script defer src="map/vendor/markercluster/leaflet.markercluster.js"></script>
 <script defer src="map/map.js"></script>
@@ -54,5 +56,33 @@
     <label>Yer listesi <select id="jump"><option value="">Durak seç</option></select></label>
     <p>Çizgiler durakların sırasını gösterir. Yerleşim koordinatları merkezlerini belirtir. <a href="sonrasi.html#e289">Yürüyüş güzergâhı</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
   </div>
+  <section id="kilometry" class="walking-distance" aria-labelledby="walking-heading">
+    <h2 id="walking-heading">Yürüyerek 1.604 km nasıl birikti?</h2>
+    <p>Başlangıçta hedefim 2.000 km idi. Son yürüyüş etabımı 17 Haziran’da Bardnala’da kaydettim. Yolculuk oradan Tiflis’e devam etti.</p>
+    <div class="walking-interactive" hidden>
+      <div class="walking-modes" role="group" aria-label="Mesafe görünümü">
+        <button type="button" value="stage" aria-pressed="true">Etap mesafesi</button>
+        <button type="button" value="total" aria-pressed="false">Toplam mesafe</button>
+      </div>
+      <div class="walking-chart">
+        <div class="walking-scale" aria-hidden="true"></div>
+        <div class="walking-plot" role="group" aria-label="Etap seç"></div>
+        <div class="walking-months" aria-hidden="true"></div>
+      </div>
+      <p class="walking-note">Boşluklar yürüyüş etabı kaydedilmeyen günleri gösterir.</p>
+      <div class="walking-stage">
+        <div class="walking-controls">
+          <label for="walking-select">Etap seç</label>
+          <div>
+            <button type="button" class="walking-prev" aria-label="Önceki etap">←</button>
+            <select id="walking-select"></select>
+            <button type="button" class="walking-next" aria-label="Sonraki etap">→</button>
+          </div>
+        </div>
+        <div class="walking-reading" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <a class="walking-source" href="sonrasi.html#e289">Yürüyüş güzergâhının tamamını oku →</a>
+  </section>
 </main>
 </body></html>

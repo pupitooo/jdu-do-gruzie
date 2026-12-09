@@ -23,11 +23,11 @@ Souřadnice pocházejí z [GeoNames (CC BY 4.0)](https://www.geonames.org/) a [O
 
 ## Kde jsou fotky a videa / Where the photos and videos live
 - Fotky a videa v původní kvalitě jsou v albu v Google Fotkách (sdílené odkazem): https://photos.app.goo.gl/TbdFmHPNzY8W6DPF8 – stránka je načítá přímo odtud (fotky v plném rozlišení, videa streamem, u videí je odkaz „Stáhnout originál“).
-- Co v Google albu není (99 fotek – hlavně screenshoty a obrázky jen z FB – a 48 videí), je uloženo přímo v repozitáři: `photos/` (+ náhledy `photos/t/`) a `videos/` (kopie z Facebooku, nižší kvalita, cca 400 px).
+- V `photos/` je 99 fotek mimo Google album, hlavně screenshoty a obrázky z Facebooku. Náhledy jsou v `photos/t/`. Ve `videos/` je 60 lokálních kopií videí včetně záběrů pro [Pět minut na cestě](film.html) a celé série Český muezin.
 - Složka `archive/` obsahuje strojově čitelná data: `entries.json` (všechny příspěvky), `photos_map.json` (přiřazení fotek k příspěvkům, odkazy na FB), `photo_src.json` / `video_src.json` (párování FB ↔ Google Fotky), `video_match.json`, `posts_meta.json` (u každého příspěvku odkaz na originál na FB a datum a čas publikace).
 
 - The original-quality photos and videos are in a link-shared Google Photos album (above); the site loads them straight from there (photos at full size, videos streamed, with a "Download original" link).
-- Anything not found in the Google album (99 photos – mostly screenshots / FB-only images – and 48 videos) is stored in this repository: `photos/` (+ thumbnails in `photos/t/`) and `videos/` (copies saved from Facebook, lower quality, about 400 px).
+- The 99 photos outside the Google album, mostly screenshots and Facebook images, are in `photos/` with thumbnails in `photos/t/`. The `videos/` folder holds 60 local video copies, including the clips for [Five minutes on the road](film-en.html) and the full Czech Muezzin series.
 - `archive/` holds machine-readable data: all posts, photo-to-post mapping with Facebook links, and the FB ↔ Google Photos pairing, and `posts_meta.json` (Facebook link and publication date/time per post).
 
 ## Poznámky / Notes

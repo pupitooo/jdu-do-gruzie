@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="map/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="map/vendor/markercluster/MarkerCluster.css">
 <link rel="stylesheet" href="map/map.css">
+<link rel="stylesheet" href="map/walking-distance.css">
+<script defer src="map/walking-distance.js"></script>
 <script defer src="map/vendor/leaflet/leaflet.js"></script>
 <script defer src="map/vendor/markercluster/leaflet.markercluster.js"></script>
 <script defer src="map/map.js"></script>
@@ -54,5 +56,33 @@
     <label>List of places <select id="jump"><option value="">Choose a stop</option></select></label>
     <p>Lines show the order of stops. Settlement coordinates mark their centres. <a href="after.html#e289">Walking itinerary</a> · <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
   </div>
+  <section id="kilometry" class="walking-distance" aria-labelledby="walking-heading">
+    <h2 id="walking-heading">How the walk added up to 1,604 km</h2>
+    <p>The original plan was 2,000 km. I recorded my last walking stage in Bardnala on June 17, then continued on to Tbilisi.</p>
+    <div class="walking-interactive" hidden>
+      <div class="walking-modes" role="group" aria-label="Distance view">
+        <button type="button" value="stage" aria-pressed="true">Per stage</button>
+        <button type="button" value="total" aria-pressed="false">Total walked</button>
+      </div>
+      <div class="walking-chart">
+        <div class="walking-scale" aria-hidden="true"></div>
+        <div class="walking-plot" role="group" aria-label="Choose a stage"></div>
+        <div class="walking-months" aria-hidden="true"></div>
+      </div>
+      <p class="walking-note">Gaps mark days without a recorded walking stage.</p>
+      <div class="walking-stage">
+        <div class="walking-controls">
+          <label for="walking-select">Choose a stage</label>
+          <div>
+            <button type="button" class="walking-prev" aria-label="Previous stage">←</button>
+            <select id="walking-select"></select>
+            <button type="button" class="walking-next" aria-label="Next stage">→</button>
+          </div>
+        </div>
+        <div class="walking-reading" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <a class="walking-source" href="after.html#e289">Read the full walking itinerary →</a>
+  </section>
 </main>
 </body></html>

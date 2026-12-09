@@ -1,0 +1,69 @@
+.walking-distance {
+  scroll-margin-top: 80px;
+  margin-top: clamp(32px, 6vw, 76px);
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.walking-distance h2 {
+  margin: 0;
+  font: 800 clamp(25px, 3vw, 40px)/1.12 var(--head);
+  letter-spacing: -.04em;
+}
+.walking-distance > p { max-width: 65ch; margin: 12px 0 20px; font-size: 16px; }
+.walking-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 25px; }
+.walking-modes button[aria-pressed=true] { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--bg); }
+.walking-modes button[aria-pressed=true]:hover:enabled { color: var(--bg); }
+.walking-chart {
+  display: grid;
+  grid-template: "axis plot" clamp(120px, 17vw, 190px) ". months" 22px / max-content 1fr;
+  gap: 6px 9px;
+  font: 600 12px/1 var(--body);
+  color: var(--muted);
+}
+.walking-scale { grid-area: axis; display: flex; flex-direction: column; justify-content: space-between; text-align: right; }
+.walking-plot {
+  grid-area: plot;
+  position: relative;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px));
+}
+.walking-plot .walking-bar {
+  position: absolute;
+  height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.walking-bar::before {
+  content: ""; position: absolute; bottom: 0; left: 8%; width: 84%;
+  height: var(--walking-height); background: var(--leaf); border-radius: 2px 2px 0 0;
+}
+.walking-bar:is(:hover, :focus-visible, [aria-pressed=true])::before { background: var(--accent-dark); }
+.walking-bar[aria-pressed=true]::after {
+  content: ""; position: absolute; bottom: -5px; left: calc(50% - 3px);
+  width: 6px; height: 6px; background: var(--accent-dark); transform: rotate(45deg);
+}
+.walking-months { grid-area: months; position: relative; }
+.walking-months span { position: absolute; }
+.walking-distance .walking-note { margin: 2px 0 20px; color: var(--muted); font-size: 13px; }
+.walking-stage {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center;
+  gap: 12px 30px; padding: 16px 18px; border-radius: 12px; background: var(--bg);
+}
+.walking-controls { min-width: 0; }
+.walking-controls label { display: block; font: 650 14px/1.5 var(--head); margin-bottom: 5px; }
+.walking-controls > div { display: flex; align-items: center; gap: 6px; }
+.walking-controls select { min-width: 0; max-width: 100%; flex: 1; background: var(--card); color: var(--fg); border: 1px solid var(--line); padding: 9px 5px; border-radius: 8px; }
+.walking-controls button { width: 40px; height: 40px; padding: 0; flex: none; }
+.walking-reading { font-size: 14px; line-height: 1.5; }
+.walking-reading h3 { margin: 0; font: 750 20px/1.2 var(--head); }
+.walking-reading p { margin: 4px 0 0; }
+.walking-reading a { font-weight: 650; }
+.walking-source { display: inline-block; margin-top: 16px; font-size: 14px; }
+@media (max-width: 640px) {
+  .walking-stage { grid-template-columns: minmax(0,1fr); }
+  .walking-distance { padding: 16px; }
+  .walking-chart { font-size: 11px; }
+}
+
+#map { scroll-margin-top: 70px; }

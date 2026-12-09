@@ -9,6 +9,7 @@ const copy = {
     story: 'Číst příspěvek',
     diary: 'Číst zápis z tohoto dne',
     summary: 'Místo v soupisu trasy',
+    chart: 'Zpět ke kilometrové ose',
     approximate: 'Přibližná poloha v tomto úseku cesty.',
     photo: 'Fotografie z příspěvku',
     published: 'Zveřejněno',
@@ -31,6 +32,7 @@ const copy = {
     story: 'Read the post',
     diary: 'Read this day’s entry',
     summary: 'Stop in the walking itinerary',
+    chart: 'Back to walking distances',
     approximate: 'Approximate location along this part of the route.',
     photo: 'Photo from the diary entry',
     published: 'Posted',
@@ -53,6 +55,7 @@ const copy = {
     story: 'Gönderiyi oku',
     diary: 'Günün yazısını oku',
     summary: 'Yürüyüş güzergâhındaki durak',
+    chart: 'Mesafe grafiğine dön',
     approximate: 'Rotanın bu bölümündeki yaklaşık konum.',
     photo: 'Gönderiden fotoğraf',
     published: 'Yayımlanma',
@@ -273,7 +276,33 @@ async function init() {
   $('start').onclick = () => go(0);
   $('overview').onclick = overview;
   jump.onchange = () => jump.value === '' ? overview() : go(Number(jump.value));
-  overview();
+  const initialDay = new URLSearchParams(location.search).get('day');
+  const available = stops.filter(stop => String(stop.day) === initialDay && stop.point);
+  const firstOnDay = available.find(stop => stop.post) || available[0];
+  function showLinkedStop() {
+    const target = new URLSearchParams(location.hash.slice(1));
+    const index = stops.findIndex(stop => stop.point && String(stop.day) === target.get('day') && stop.name === target.get('stop'));
+    if (index < 0) return false;
+    go(index);
+    const back = element('a', '← ' + copy.chart);
+    back.href = '#kilometry';
+    const footer = element('div', '');
+    footer.append(back);
+    $('detail').append(footer);
+    $('map').focus({preventScroll: true});
+    $('map').scrollIntoView({block: 'start'});
+    return true;
+  }
+  window.addEventListener('hashchange', showLinkedStop);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.walking-map-link');
+    if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) showLinkedStop();
+  });
+  if (!showLinkedStop()) {
+    if (firstOnDay) go(stops.indexOf(firstOnDay));
+    else overview();
+  }
+  document.dispatchEvent(new CustomEvent('journey-map-ready', {detail: stops}));
 }
 
 init().catch(error => {
